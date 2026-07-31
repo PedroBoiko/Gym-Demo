@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>FORGE | Elite Performance Fitness</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:ital,wght@0,400..700;1,400..700&amp;family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#c6c6c6",
+                        "on-tertiary-container": "#2a2a2a",
+                        "secondary": "#c8c6c5",
+                        "surface-dim": "#121414",
+                        "surface-container-highest": "#333535",
+                        "surface-tint": "#ffb4a8",
+                        "inverse-on-surface": "#2f3131",
+                        "on-tertiary-fixed-variant": "#474747",
+                        "secondary-container": "#474746",
+                        "outline": "#b18780",
+                        "primary-fixed-dim": "#ffb4a8",
+                        "error-container": "#93000a",
+                        "on-secondary-container": "#b7b5b4",
+                        "on-surface-variant": "#ebbbb4",
+                        "surface-variant": "#333535",
+                        "on-primary-fixed": "#410000",
+                        "surface-container": "#1e2020",
+                        "secondary-fixed-dim": "#c8c6c5",
+                        "tertiary": "#c6c6c6",
+                        "on-tertiary-fixed": "#1b1b1b",
+                        "on-background": "#e2e2e2",
+                        "on-secondary-fixed-variant": "#474746",
+                        "on-primary": "#690100",
+                        "inverse-surface": "#e2e2e2",
+                        "surface-container-lowest": "#0c0f0f",
+                        "background": "#121414",
+                        "on-surface": "#e2e2e2",
+                        "on-error-container": "#ffdad6",
+                        "secondary-fixed": "#e5e2e1",
+                        "on-tertiary": "#303030",
+                        "surface": "#121414",
+                        "surface-bright": "#37393a",
+                        "inverse-primary": "#c00100",
+                        "primary": "#ffb4a8",
+                        "tertiary-container": "#919191",
+                        "surface-container-low": "#1a1c1c",
+                        "outline-variant": "#603e39",
+                        "surface-container-high": "#282a2b",
+                        "primary-container": "#ff5540",
+                        "on-primary-container": "#5c0000",
+                        "primary-fixed": "#ffdad4",
+                        "error": "#ffb4ab",
+                        "tertiary-fixed": "#e2e2e2",
+                        "on-error": "#690005",
+                        "on-primary-fixed-variant": "#930100",
+                        "on-secondary-fixed": "#1c1b1b",
+                        "on-secondary": "#313030"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-mobile": "20px",
+                        "gutter": "24px",
+                        "margin-desktop": "64px",
+                        "unit": "8px",
+                        "container-max": "1280px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Archivo Narrow"],
+                        "headline-lg": ["Archivo Narrow"],
+                        "headline-md": ["Archivo Narrow"],
+                        "body-md": ["Inter"],
+                        "label-bold": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "display-lg-mobile": ["Archivo Narrow"],
+                        "label-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["80px", {"lineHeight": "84px", "letterSpacing": "-0.04em", "fontWeight": "700"}],
+                        "headline-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "label-bold": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "400"}],
+                        "display-lg-mobile": ["48px", {"lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        @keyframes fade-in-up {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes ken-burns {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.15); }
+        }
+        .animate-fade-in-up { animation: fade-in-up 1s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .ken-burns { animation: ken-burns 20s ease-in-out infinite alternate; }
+        
+        .glass-card {
+            background: rgba(26, 26, 26, 0.4);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .glass-card:hover { 
+            border-color: #ff5540; 
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+        .red-gradient-overlay { background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.85) 100%); }
+        html { scroll-behavior: smooth; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #121414; }
+        ::-webkit-scrollbar-thumb { background: #333535; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #ff5540; }
+
+        .reveal-on-scroll { opacity: 0; transform: translateY(20px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal-on-scroll.active { opacity: 1; transform: translateY(0); }
+
+        .nav-link { position: relative; }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #ffb4a8;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after { width: 100%; }
+
+        .btn-premium {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .btn-premium::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.6s ease;
+        }
+        .btn-premium:hover::before { left: 100%; }
+        .btn-premium:hover { transform: scale(1.02); }
+        .btn-premium:active { transform: scale(0.98); }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">
+<!-- NAVIGATION SHELL -->
+<nav class="fixed top-0 w-full z-50 bg-surface/40 backdrop-blur-xl border-b border-white/5 h-20 transition-all duration-500">
+<div class="flex justify-between items-center max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop h-full">
+<a class="font-display-lg text-headline-md font-bold tracking-tighter text-primary italic hover:opacity-80 transition-opacity" href="#">FORGE</a>
+<div class="hidden lg:flex gap-gutter items-center">
+<a class="nav-link font-label-bold text-label-bold uppercase tracking-wider text-on-surface hover:text-primary transition-colors duration-300" href="#services">Musculación</a>
+<a class="nav-link font-label-bold text-label-bold uppercase tracking-wider text-on-surface hover:text-primary transition-colors duration-300" href="#services">Cross Training</a>
+<a class="nav-link font-label-bold text-label-bold uppercase tracking-wider text-on-surface hover:text-primary transition-colors duration-300" href="#plans">Planes</a>
+<a class="nav-link font-label-bold text-label-bold uppercase tracking-wider text-on-surface hover:text-primary transition-colors duration-300" href="#facilities">Sedes</a>
+<a class="nav-link font-label-bold text-label-bold uppercase tracking-wider text-on-surface hover:text-primary transition-colors duration-300" href="#contact">Contacto</a>
+</div>
+<a class="bg-primary-container text-on-primary-container font-label-bold px-6 py-3 rounded-none btn-premium uppercase tracking-widest text-label-sm" href="#plans">UNITE AHORA</a>
+</div>
+</nav>
+<!-- HERO SECTION -->
+<section class="relative h-screen flex items-center justify-start overflow-hidden">
+<div class="absolute inset-0 z-0 overflow-hidden">
+<div class="w-full h-full bg-cover bg-center opacity-50 ken-burns" data-alt="A cinematic, high-contrast photograph of a professional athlete performing a heavy deadlift in a moody, dark fitness studio." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAMGA5JVV9fqBeQCG6pnuSZd9RHoKEIQV_boGrCIJ64jIPv9HhnwQhInlfZJPj3wf9B1KCSxrwnk8AtvyqY7oJlxGQw3tw4BeP4O9ZUa4hD7GG2T8knJroeudenro0ejueoujxf9wnTuFmPyaAfs8dXVCmo8y3J-x7YJ_mjOgAZyUuPrNNWfMOkZeK9k-WTaDUEBHwvMgqr6sITpYBR-uaQe3Vxd3CtTcpHHmDCye2YBUQxvODhP6oS3Q')"></div>
+<div class="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent"></div>
+<div class="absolute inset-0 bg-black/40"></div>
+</div>
+<div class="relative z-10 max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop w-full">
+<div class="max-w-2xl animate-fade-in-up">
+<span class="text-primary font-label-bold uppercase tracking-[0.4em] mb-4 block">Elite Performance Gym</span>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg mb-6 leading-tight">CONSTRUÍ LA MEJOR VERSIÓN DE VOS.</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-lg">Entrenamiento personalizado, equipamiento de primer nivel y una comunidad enfocada en resultados extremos.</p>
+<div class="flex flex-col sm:flex-row gap-gutter">
+<a class="bg-primary-container text-on-primary-container font-label-bold px-8 py-4 rounded-none uppercase tracking-widest text-center btn-premium" href="#contact">Agendar clase de prueba</a>
+<a class="border border-on-surface text-on-surface font-label-bold px-8 py-4 rounded-none uppercase tracking-widest text-center hover:bg-on-surface hover:text-background transition-all duration-300" href="#plans">Conocer planes</a>
+</div>
+</div>
+</div>
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+<span class="material-symbols-outlined text-primary text-headline-md">keyboard_double_arrow_down</span>
+</div>
+</section>
+<!-- STATS BAR -->
+<div class="bg-surface-container-highest py-12 relative z-20">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-gutter text-center">
+<div class="flex flex-col gap-1">
+<span class="text-primary font-display-lg text-headline-lg" data-target="2500">+<span class="stat-counter">0</span></span>
+<span class="text-label-sm uppercase tracking-widest text-on-surface-variant">Socios Activos</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-primary font-display-lg text-headline-lg" data-target="15"><span class="stat-counter">0</span></span>
+<span class="text-label-sm uppercase tracking-widest text-on-surface-variant">Entrenadores</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-primary font-display-lg text-headline-lg">24/7</span>
+<span class="text-label-sm uppercase tracking-widest text-on-surface-variant">Acceso Total</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-primary font-display-lg text-headline-lg">4.9★</span>
+<span class="text-label-sm uppercase tracking-widest text-on-surface-variant">Calificación Google</span>
+</div>
+</div>
+</div>
+</div>
+<!-- SERVICES GRID -->
+<section class="py-24 bg-background overflow-hidden" id="services">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop reveal-on-scroll">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-gutter">
+<div class="max-w-xl">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg uppercase mb-4">NUESTROS PROGRAMAS</h2>
+<p class="text-on-surface-variant font-body-md">Sistemas de entrenamiento diseñados para romper tus límites, guiados por expertos en ciencias del ejercicio.</p>
+</div>
+<div class="h-1 w-24 bg-primary-container"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Musculación -->
+<div class="group glass-card overflow-hidden flex flex-col">
+<div class="h-64 overflow-hidden relative">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-1000" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB8a-I2o2I82TWmAyYjWdQdOWoZuseQ2F7UWljtV9Wf-x_XJ0sRJQynUyTAD0A35gOSRBWafqyxGLQQHnvrT7lkwOq7rKwvoss_2gFwfZGBFK6oOQfXkpdTlYlSXSDaczeKqYCR__kY2NTaiZ7KJJYXWvjxSJHWDLQ1q1Og63Dbs09WXZ3QmUNYcNjiTPgYv-riA5HxncZFxXFwOQivFwRU4tqoax2O42p52OAfsEYI5Qe0IVc9sHw62Q')"></div>
+<div class="absolute inset-0 red-gradient-overlay opacity-40 group-hover:opacity-60 transition-opacity"></div>
+<div class="absolute bottom-4 left-4">
+<span class="bg-primary-container text-on-primary-container text-label-sm font-label-bold px-3 py-1 uppercase">Destacado</span>
+</div>
+</div>
+<div class="p-8 flex-1 flex flex-col justify-between">
+<div>
+<h3 class="font-headline-md text-headline-md mb-2 group-hover:text-primary transition-colors">MUSCULACIÓN</h3>
+<p class="text-on-surface-variant mb-6">Entrenamiento de fuerza tradicional con máquinas de última generación y peso libre.</p>
+</div>
+<div class="flex justify-between items-center border-t border-white/10 pt-4">
+<span class="font-label-bold text-primary">$15.000 / mes</span>
+<span class="text-label-sm text-on-surface-variant uppercase">Ilimitado</span>
+</div>
+</div>
+</div>
+<!-- Cross Training -->
+<div class="group glass-card overflow-hidden flex flex-col">
+<div class="h-64 overflow-hidden relative">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-1000" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAK2SSlGwLUS4feCMlyGYG3bkJAHbdJc9VMRKTgK5MJPWIQ2Sh2aSshR6VxVR0ODSbbi6AoY8cfRvHVeCdhF6J8TizOJdb7-1aOa9Obbo0XU2k5AdziPUImmQipl5nresLwIdXjeh61USAEvnxa32yuEeBhZ-BF2WIaIy_45vdHV4r_cHQBxEQGf2U9lRS0KpkrDyP7zTMp3_9Eb9I1qKfAqp4oJipOK9AVd-HsieryRimVWsy65yHiQQ')"></div>
+<div class="absolute inset-0 red-gradient-overlay opacity-40 group-hover:opacity-60 transition-opacity"></div>
+</div>
+<div class="p-8 flex-1 flex flex-col justify-between">
+<div>
+<h3 class="font-headline-md text-headline-md mb-2 group-hover:text-primary transition-colors">CROSS TRAINING</h3>
+<p class="text-on-surface-variant mb-6">Alta intensidad para mejorar potencia, resistencia y agilidad en cada sesión.</p>
+</div>
+<div class="flex justify-between items-center border-t border-white/10 pt-4">
+<span class="font-label-bold text-primary">$18.500 / mes</span>
+<span class="text-label-sm text-on-surface-variant uppercase">3x semana</span>
+</div>
+</div>
+</div>
+<!-- Personal Trainer -->
+<div class="group glass-card overflow-hidden flex flex-col">
+<div class="h-64 overflow-hidden relative">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-1000" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBEN7vcNz89xedi0weW6E0h2TzMOUsojjgTTdim7KPTQEXv0FkySk0hOK0EeKspIe1GosDtqrgZxYRdF9gPx4ezObL9q8PJWYwo4F9hbnYGwMc46Gm1Zat86O_fk8vA5wOJHsuKvIXPLhk1PxKsKhBRKMa7TDJixkkysWMr8EPFiIAqcR8Gy01Fv-y3itrun8P6fZ-UK7yrT68U35faOzwuuRaNNedrk7DzZe6SZwEaZt_wALsR9gfihg')"></div>
+<div class="absolute inset-0 red-gradient-overlay opacity-40 group-hover:opacity-60 transition-opacity"></div>
+</div>
+<div class="p-8 flex-1 flex flex-col justify-between">
+<div>
+<h3 class="font-headline-md text-headline-md mb-2 group-hover:text-primary transition-colors">PERSONAL TRAINER</h3>
+<p class="text-on-surface-variant mb-6">Atención 1 a 1 focalizada en tus objetivos específicos y corrección técnica constante.</p>
+</div>
+<div class="flex justify-between items-center border-t border-white/10 pt-4">
+<span class="font-label-bold text-primary">Consultar pack</span>
+<span class="text-label-sm text-on-surface-variant uppercase">Individual</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- FACILITIES GALLERY -->
+<section class="py-24 bg-surface-container-lowest overflow-hidden" id="facilities">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop reveal-on-scroll">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg uppercase mb-12 text-center">NUESTRAS INSTALACIONES</h2>
+<div class="grid grid-cols-1 md:grid-cols-4 grid-rows-none md:grid-rows-2 gap-4 h-auto md:h-[800px]">
+<div class="md:col-span-2 md:row-span-2 relative group overflow-hidden h-80 md:h-full">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-[2000ms]" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD5ngLrRUKgjy3Rrx_6lF2QYutreUmecU0ZduEhTEgQEl3WW3JW1O-4ekkiVsxCqa4yVFryHT1Wol9Z3umskXEMzFKBA--pcCPEr7JBi29Os7WaSqs0ebCe-CRP58Vro03FhObSYyeZ3zueK9wXMdLvY39JLr6_sNrObg_ZzF5OxSzCUPJVbc2uXAWylLzFRcF39_qgkAAII5NAPW5V_RE1LzK9xK_LRZMFgxZGBZezcIJoi24urko1IQ')"></div>
+<div class="absolute inset-0 bg-black/50 group-hover:bg-black/30 transition-all duration-700"></div>
+<div class="absolute bottom-6 left-6 translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
+<p class="font-headline-md text-white uppercase italic">Sector Pesos Libres</p>
+</div>
+</div>
+<div class="md:col-span-2 relative group overflow-hidden h-80 md:h-auto">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-[2000ms]" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC13qyWOGFgdfp3VcUN6UrGmfGDn0YRaMYkmGsaKParvMyvbju6feQ6dtgPMhcVTogRGzs5jMdz7jO2jaus1qSPtip7qMMdyCdO9Jb3D55GKTLc5795DEa7QyiQtXjcBN6YMCiOl27pvvNDGL4WUfZ-F1zrYHqhJgQ0r-CJ4b85qFMXn9sLy91UPvy96x1inPhI1BBuJYAZrKWSxQdK8SVLksgjqhXInl8g4tHWQ8gHUKSqNojWtm1p-g')"></div>
+<div class="absolute inset-0 bg-black/50 group-hover:bg-black/30 transition-all duration-700"></div>
+<div class="absolute bottom-6 left-6 translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
+<p class="font-headline-md text-white uppercase italic">Cardio &amp; Resistencia</p>
+</div>
+</div>
+<div class="relative group overflow-hidden h-60 md:h-auto">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-[2000ms]" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBiI_oH2ItUmgC3EBxtuREi00LhVaygWpO6Fa0rOEkY4ZD48xxbLsgUodNwAhDRQnkNv-DabgeqnT3pf5Eq4ktZ0wJiVcsQONzdo4uYVbUbnCCEZCDmErg9wLL44jgzuuZm68Mc1G2fNvqtRZybo7cczQW-KMelFegYoXT0Nb00TowdXWsHtK4zA5XQYMxdd6T5Gct7caccB9pcKT9Eqvw3yQXrkHXGF1G8YuSF1He_8aXrnpsMmGoelQ')"></div>
+<div class="absolute inset-0 bg-black/50 group-hover:bg-black/30 transition-all duration-700"></div>
+<div class="absolute bottom-4 left-4 translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
+<p class="font-label-bold text-white uppercase">Vestuarios Elite</p>
+</div>
+</div>
+<div class="relative group overflow-hidden h-60 md:h-auto">
+<div class="w-full h-full bg-cover bg-center group-hover:scale-110 transition-transform duration-[2000ms]" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAdUNaxJzIUApOORKoT_I3NWT045EYYjeFcWr0QRbiAfIPePrLNFqBGYEu_9T5TojHSZbh4KAEmmWP-8x3vcFH_qWxN8Wf5Y_QrL5dLwm5yP-3GYpVnbAk4GUTKn1XjzK1IJxKoJ4N4-v6KvQ4CA817Vg8Pin0A_dKr-frMosk90MHZ-gpCCn2DumWuVrzzh98L5SQJvmOD4naehwL4jv5CL83y4d-QP2M91G2IrKkBK0KT4MLgfHKSvA')"></div>
+<div class="absolute inset-0 bg-black/50 group-hover:bg-black/30 transition-all duration-700"></div>
+<div class="absolute bottom-4 left-4 translate-y-2 group-hover:translate-y-0 transition-transform duration-500">
+<p class="font-label-bold text-white uppercase">Recepción</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- PRICING PLANS -->
+<section class="py-24 bg-background overflow-hidden" id="plans">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop reveal-on-scroll">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg uppercase mb-4">ELEGÍ TU DESTINO</h2>
+<p class="text-on-surface-variant max-w-xl mx-auto">Planes flexibles que se adaptan a tu nivel de compromiso y ambición.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter items-stretch">
+<!-- Essential -->
+<div class="glass-card p-10 flex flex-col justify-between">
+<div>
+<h3 class="font-label-bold text-on-surface-variant uppercase tracking-widest mb-2">Essential</h3>
+<div class="flex items-baseline mb-8">
+<span class="text-display-lg-mobile font-bold">$12.500</span>
+<span class="text-on-surface-variant ml-2">/ mes</span>
+</div>
+<ul class="space-y-4 mb-10">
+<li class="flex items-center gap-3 text-on-surface-variant"><span class="material-symbols-outlined text-primary text-sm">check_circle</span> Acceso a Musculación</li>
+<li class="flex items-center gap-3 text-on-surface-variant"><span class="material-symbols-outlined text-primary text-sm">check_circle</span> App de Seguimiento</li>
+<li class="flex items-center gap-3 text-on-surface-variant"><span class="material-symbols-outlined text-primary text-sm">check_circle</span> Vestuarios Premium</li>
+<li class="flex items-center gap-3 opacity-30"><span class="material-symbols-outlined text-sm">cancel</span> Clases Grupales</li>
+</ul>
+</div>
+<button class="w-full border border-white/20 py-4 font-label-bold uppercase tracking-widest hover:bg-white hover:text-background transition-all duration-300">Comenzar</button>
+</div>
+<!-- Performance -->
+<div class="relative bg-surface-container-high p-10 flex flex-col justify-between border-2 border-primary-container scale-100 md:scale-105 z-10 shadow-[0_0_50px_rgba(255,85,64,0.15)] group transition-all duration-500">
+<div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary-container text-on-primary-container px-4 py-1 text-label-sm font-label-bold uppercase whitespace-nowrap">MÁS ELEGIDO</div>
+<div>
+<h3 class="font-label-bold text-primary uppercase tracking-widest mb-2">Performance</h3>
+<div class="flex items-baseline mb-8">
+<span class="text-display-lg-mobile font-bold">$18.900</span>
+<span class="text-on-surface-variant ml-2">/ mes</span>
+</div>
+<ul class="space-y-4 mb-10">
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-sm">check_circle</span> Acceso Total 24/7</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-sm">check_circle</span> Clases de Cross Training</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-sm">check_circle</span> Rutina Personalizada</li>
+<li class="flex items-center gap-3"><span class="material-symbols-outlined text-primary text-sm">check_circle</span> Evaluación Física Mensual</li>
+</ul>
+</div>
+<button class="w-full bg-primary-container text-on-primary-container py-4 font-label-bold uppercase tracking-widest btn-premium">Comenzar</button>
+</div>
+<!-- Elite -->
+<div class="glass-card p-10 flex flex-col justify-between">
+<div>
+<h3 class="font-label-bold text-on-surface-variant uppercase tracking-widest mb-2">Elite</h3>
+<div class="flex items-baseline mb-8">
+<span class="text-display-lg-mobile font-bold">$35.000</span>
+<span class="text-on-surface-variant ml-2">/ mes</span>
+</div>
+<ul class="space-y-4 mb-10">
+<li class="flex items-center gap-3 text-on-surface-variant"><span class="material-symbols-outlined text-primary text-sm">check_circle</span> Todo lo de Performance</li>
+<li class="flex items-center gap-3 text-on-surface-variant"><span class="material-symbols-outlined text-primary text-sm">check_circle</span> 4 Sesiones PT al mes</li>
+<li class="flex items-center gap-3 text-on-surface-variant"><span class="material-symbols-outlined text-primary text-sm">check_circle</span> Plan Nutricional Tailored</li>
+<li class="flex items-center gap-3 text-on-surface-variant"><span class="material-symbols-outlined text-primary text-sm">check_circle</span> Acceso a Sauna &amp; Recovery</li>
+</ul>
+</div>
+<button class="w-full border border-white/20 py-4 font-label-bold uppercase tracking-widest hover:bg-white hover:text-background transition-all duration-300">Comenzar</button>
+</div>
+</div>
+</div>
+</section>
+<!-- TRAINERS -->
+<section class="py-24 bg-surface-container-lowest overflow-hidden">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop reveal-on-scroll">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg uppercase mb-16 text-center">EL EQUIPO FORGE</h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Trainer 1 -->
+<div class="group cursor-pointer">
+<div class="h-[450px] overflow-hidden mb-6 relative">
+<div class="w-full h-full bg-cover bg-center grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAJeQrm2gOL8K2Po7CljWSRlQyRNgOovuA8Kn8I3lgIcX8tXR7Vl5h_enrU1o7rJYjqPq-b-707L8X7q91P7Bvk22rM0xs1JRH5mY-9o8yjfghbadu_F2pLWCrH6mikv671wCdiRSLgTNruZ7zFufZuWcJU2qLfmQEBc_LF9_m7SgdIgZ-r7x2XZTJq5BKCGFE_vKymjvpN3k7D4gghivUVijRm3EzPt8RQ-Y3CrG04PhiEvlNUvB1eZQ')"></div>
+<div class="absolute inset-0 border-[12px] border-primary-container/0 group-hover:border-primary-container/20 transition-all duration-500 m-0"></div>
+</div>
+<h3 class="font-headline-md text-headline-md group-hover:text-primary transition-colors">LUCAS BOIKO</h3>
+<p class="text-primary font-label-bold text-label-sm uppercase mb-2">Head of Performance</p>
+<p class="text-on-surface-variant text-label-sm">8 años de experiencia en Entrenamiento de Fuerza.</p>
+</div>
+<!-- Trainer 2 -->
+<div class="group cursor-pointer">
+<div class="h-[450px] overflow-hidden mb-6 relative">
+<div class="w-full h-full bg-cover bg-center grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDhu3eXhUl8uJ4En2diJvI-qLmk3u34Oa5nwPuFParckc79Ghf_0EzaGl1yfZSECcPm6MMmcOo2J-3kgrxfy8Bsy5xk7bIG3j5mGKLIV8eM9ASwqFFlUQdcrcWTdsSjSuaaRI2hbUKQGX6U9o40w4LH1qFIjlzD41fMmNp7Zgo3SaZgVt3KY1k2s_QUwopQvd8NGB5ANHw0OYu26BZJpdnlDcdK3wfgHsM1V_3VAXQdDz-Iv1rWogN3Pg')"></div>
+<div class="absolute inset-0 border-[12px] border-primary-container/0 group-hover:border-primary-container/20 transition-all duration-500 m-0"></div>
+</div>
+<h3 class="font-headline-md text-headline-md group-hover:text-primary transition-colors">SOFÍA FORGE</h3>
+<p class="text-primary font-label-bold text-label-sm uppercase mb-2">Cross Training Specialist</p>
+<p class="text-on-surface-variant text-label-sm">Especialista en Kettlebell y Movilidad Articular.</p>
+</div>
+<!-- Trainer 3 -->
+<div class="group cursor-pointer">
+<div class="h-[450px] overflow-hidden mb-6 relative">
+<div class="w-full h-full bg-cover bg-center grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDBJN5DibK6uVCC1gxT1-XAh2SXoSD7d-Z4IP3NQKcHpyCHKjFmEiVjn-OK36ZEAmEOTlbou0ThOzoP1B9St9Xi5elQw4kNNbW-cFge0MEuHvAA0WvXbCVv-w9dkDDXe5vvn5yOnqJR__MIYfiEN-6zn36KzjzvxvqyDyU-FtUI3Ss51ShcH9De4ugBng5FGptYTpX6SNwrfPTzf-S2q3dpQFYbi4bF9c2jYrK-LTfIksf7cVkr-cbvbg')"></div>
+<div class="absolute inset-0 border-[12px] border-primary-container/0 group-hover:border-primary-container/20 transition-all duration-500 m-0"></div>
+</div>
+<h3 class="font-headline-md text-headline-md group-hover:text-primary transition-colors">MARCOS RUIZ</h3>
+<p class="text-primary font-label-bold text-label-sm uppercase mb-2">Nutrición &amp; Bio</p>
+<p class="text-on-surface-variant text-label-sm">Licenciado en Nutrición y Evaluación de Desempeño.</p>
+</div>
+<!-- Trainer 4 -->
+<div class="group cursor-pointer">
+<div class="h-[450px] overflow-hidden mb-6 relative">
+<div class="w-full h-full bg-cover bg-center grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDlvYKJDe0x1pwcH7slfffKxtdt2kv8w3xopO-7kfp9X9MCjTbXPcWts712lfEZU8ChDlIiC4F3YWXF8E0z1T_sSOMAG65XLUdS2QoFgW0aUgGKUOyueECsZ8pu26LAHQvJ01I0HS-7W4RongJJXRInoHSxLDdoIZ70ec48NUFQ0tdOF4JaQO2ZGpxvUXodxhWE7ETR_Z6UOYXMc8UhPmad-5BcUqGsdkVxA6zn4VAozyFa_hDHB3bJvg')"></div>
+<div class="absolute inset-0 border-[12px] border-primary-container/0 group-hover:border-primary-container/20 transition-all duration-500 m-0"></div>
+</div>
+<h3 class="font-headline-md text-headline-md group-hover:text-primary transition-colors">VALENTINA LUZ</h3>
+<p class="text-primary font-label-bold text-label-sm uppercase mb-2">Functional Coach</p>
+<p class="text-on-surface-variant text-label-sm">Certificada en HIIT y entrenamiento para triatletas.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- FAQ ACCORDION -->
+<section class="py-24 bg-background overflow-hidden">
+<div class="max-w-3xl mx-auto px-margin-mobile md:px-margin-desktop reveal-on-scroll">
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg uppercase mb-12 text-center">DUDAS FRECUENTES</h2>
+<div class="space-y-4">
+<details class="group glass-card border-none hover:translate-y-0">
+<summary class="flex justify-between items-center p-6 cursor-pointer list-none">
+<span class="font-label-bold uppercase">¿Puedo entrenar sin experiencia?</span>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform text-primary">expand_more</span>
+</summary>
+<div class="px-6 pb-6 text-on-surface-variant">
+                    Absolutamente. Contamos con programas de inducción para principiantes donde un coach te enseñará la técnica correcta de cada movimiento para progresar de forma segura.
+                </div>
+</details>
+<details class="group glass-card border-none hover:translate-y-0">
+<summary class="flex justify-between items-center p-6 cursor-pointer list-none">
+<span class="font-label-bold uppercase">¿Hay estacionamiento?</span>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform text-primary">expand_more</span>
+</summary>
+<div class="px-6 pb-6 text-on-surface-variant">
+                    Sí, contamos con estacionamiento exclusivo y gratuito para socios durante 2 horas en todas nuestras sedes.
+                </div>
+</details>
+<details class="group glass-card border-none hover:translate-y-0">
+<summary class="flex justify-between items-center p-6 cursor-pointer list-none">
+<span class="font-label-bold uppercase">¿Aceptan Mercado Pago?</span>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform text-primary">expand_more</span>
+</summary>
+<div class="px-6 pb-6 text-on-surface-variant">
+                    Aceptamos Mercado Pago, tarjetas de crédito/débito y transferencias bancarias. También podés adherirte al débito automático para mayor comodidad.
+                </div>
+</details>
+<details class="group glass-card border-none hover:translate-y-0">
+<summary class="flex justify-between items-center p-6 cursor-pointer list-none">
+<span class="font-label-bold uppercase">¿Incluye rutina personalizada?</span>
+<span class="material-symbols-outlined group-open:rotate-180 transition-transform text-primary">expand_more</span>
+</summary>
+<div class="px-6 pb-6 text-on-surface-variant">
+                    Todos los planes a partir de "Performance" incluyen el diseño de una rutina a medida renovada mensualmente según tus progresos.
+                </div>
+</details>
+</div>
+</div>
+</section>
+<!-- NEW CTA BLOCK -->
+<section class="relative py-32 overflow-hidden reveal-on-scroll">
+<div class="absolute inset-0 z-0">
+<div class="w-full h-full bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAK2SSlGwLUS4feCMlyGYG3bkJAHbdJc9VMRKTgK5MJPWIQ2Sh2aSshR6VxVR0ODSbbi6AoY8cfRvHVeCdhF6J8TizOJdb7-1aOa9Obbo0XU2k5AdziPUImmQipl5nresLwIdXjeh61USAEvnxa32yuEeBhZ-BF2WIaIy_45vdHV4r_cHQBxEQGf2U9lRS0KpkrDyP7zTMp3_9Eb9I1qKfAqp4oJipOK9AVd-HsieryRimVWsy65yHiQQ')"></div>
+<div class="absolute inset-0 bg-black/85"></div>
+</div>
+<div class="relative z-10 max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop text-center">
+<h2 class="font-display-lg text-display-lg-mobile md:text-headline-lg lg:text-display-lg uppercase mb-6">¿LISTO PARA CAMBIAR TU VIDA?</h2>
+<p class="text-on-surface-variant font-body-lg mb-12 max-w-2xl mx-auto">Empezá hoy mismo con una clase de prueba y conocé por qué Forge Fitness es uno de los gimnasios premium de Argentina.</p>
+<a class="inline-block bg-primary-container text-on-primary-container font-label-bold px-12 py-5 rounded-none uppercase tracking-[0.2em] btn-premium text-label-bold" href="#contact">QUIERO MI CLASE GRATIS</a>
+</div>
+</section>
+<!-- CONTACT & MAP -->
+<section class="py-24 bg-surface-container-low border-t border-white/5" id="contact">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 lg:grid-cols-2 gap-20 reveal-on-scroll">
+<div>
+<h2 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg uppercase mb-6">UNITE A LA ÉLITE</h2>
+<p class="text-on-surface-variant mb-10">Dejanos tus datos y un asesor se pondrá en contacto para coordinar tu primera visita a Forge Fitness.</p>
+<form class="space-y-6">
+<div class="group">
+<label class="font-label-bold text-label-bold uppercase mb-2 block text-on-surface-variant group-focus-within:text-primary transition-colors">Nombre Completo</label>
+<input class="w-full bg-transparent border-none border-b-2 border-white/20 focus:border-primary-container focus:ring-0 transition-all px-0 py-3 text-on-surface" placeholder="Tu nombre" type="text"/>
+</div>
+<div class="group">
+<label class="font-label-bold text-label-bold uppercase mb-2 block text-on-surface-variant group-focus-within:text-primary transition-colors">Email</label>
+<input class="w-full bg-transparent border-none border-b-2 border-white/20 focus:border-primary-container focus:ring-0 transition-all px-0 py-3 text-on-surface" placeholder="tu@email.com" type="email"/>
+</div>
+<div class="group">
+<label class="font-label-bold text-label-bold uppercase mb-2 block text-on-surface-variant group-focus-within:text-primary transition-colors">Mensaje</label>
+<textarea class="w-full bg-transparent border-none border-b-2 border-white/20 focus:border-primary-container focus:ring-0 transition-all px-0 py-3 text-on-surface resize-none" placeholder="¿En qué podemos ayudarte?" rows="3"></textarea>
+</div>
+<button class="w-full md:w-auto bg-primary-container text-on-primary-container font-label-bold px-12 py-4 rounded-none uppercase tracking-widest btn-premium">Enviar Solicitud</button>
+</form>
+<div class="mt-16 space-y-4">
+<div class="flex items-center gap-4 group cursor-pointer">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">location_on</span>
+<span class="text-on-surface">Av. Libertador 4500, Palermo, CABA</span>
+</div>
+<div class="flex items-center gap-4 group cursor-pointer">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">phone</span>
+<span class="text-on-surface">+54 11 4567 8900</span>
+</div>
+<div class="flex items-center gap-4 group cursor-pointer">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform">mail</span>
+<span class="text-on-surface">hola@forgefitness.com.ar</span>
+</div>
+</div>
+</div>
+<div class="h-full min-h-[400px] relative grayscale hover:grayscale-0 transition-all duration-700 overflow-hidden">
+<div class="absolute inset-0 bg-primary/10 pointer-events-none mix-blend-overlay"></div>
+<img alt="Map Location" class="w-full h-full object-cover border border-white/10 scale-100 hover:scale-110 transition-transform duration-[3000ms]" data-location="Palermo, Buenos Aires, Argentina" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_-0R7iUncTtDjPFcZA2yyUAaPKRefrQoijQdubPL9SrCq5FDMp8FYM1-WZetcL3De_8G3667hiP4OCmqlbOYCOtBO0EAn7NWoq1yB8vvNaTrtnNt2uYHXwHI16leu2MnD9pSqII0ShA9E2nb6rYzNsET9vpvWXnZvhzRNLWHLAhueGViF2XN7I5PQXh0Gb0LgwNF73fA75A8noRZV5kVElmGzz96cFie9AWYZFOOAePi-qA5Cu7ZH7w"/>
+</div>
+</div>
+</section>
+<!-- FOOTER -->
+<footer class="bg-surface-container-lowest py-16 border-t border-white/5">
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-gutter">
+<div class="flex flex-col items-center md:items-start gap-2">
+<span class="font-display-lg text-headline-md font-bold text-primary italic">FORGE</span>
+<p class="font-body-md text-on-surface-variant text-label-sm">© 2024 FORGE FITNESS. TODOS LOS DERECHOS RESERVADOS.</p>
+</div>
+<div class="flex gap-gutter my-8 md:my-0">
+<a class="nav-link text-on-surface-variant hover:text-primary transition-colors duration-300 font-label-bold uppercase text-label-sm" href="#">Instagram</a>
+<a class="nav-link text-on-surface-variant hover:text-primary transition-colors duration-300 font-label-bold uppercase text-label-sm" href="#">WhatsApp</a>
+<a class="nav-link text-on-surface-variant hover:text-primary transition-colors duration-300 font-label-bold uppercase text-label-sm" href="#">Email</a>
+</div>
+<div class="text-on-surface-variant font-label-bold text-label-sm uppercase opacity-50">
+            BY BOIKO STUDIO.
+        </div>
+</div>
+</footer>
+<!-- FLOATING WHATSAPP -->
+<a class="fixed bottom-8 right-8 z-[100] bg-[#25D366] text-white p-4 rounded-full shadow-2xl hover:scale-110 active:scale-95 transition-all duration-300 flex items-center justify-center" href="https://wa.me/541100000000" target="_blank">
+<svg class="w-8 h-8 fill-current" viewbox="0 0 24 24">
+<path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path>
+</svg>
+</a>
+<script>
+    // Reveal animations on scroll
+    const revealOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px"
+    };
+
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+                
+                // Trigger counters if they are inside this entry
+                const counters = entry.target.querySelectorAll('.stat-counter');
+                counters.forEach(counter => animateCounter(counter));
+            }
+        });
+    }, revealOptions);
+
+    document.querySelectorAll('.reveal-on-scroll').forEach(el => revealObserver.observe(el));
+
+    // Stats counter animation
+    function animateCounter(el) {
+        if (el.dataset.animated) return;
+        el.dataset.animated = "true";
+        
+        const target = parseInt(el.parentElement.dataset.target);
+        const duration = 2000;
+        const stepTime = 20;
+        const steps = duration / stepTime;
+        const increment = target / steps;
+        let current = 0;
+
+        const timer = setInterval(() => {
+            current += increment;
+            if (current >= target) {
+                el.innerText = target.toLocaleString();
+                clearInterval(timer);
+            } else {
+                el.innerText = Math.floor(current).toLocaleString();
+            }
+        }, stepTime);
+    }
+
+    // Navbar Scroll Effect
+    window.addEventListener('scroll', () => {
+        const nav = document.querySelector('nav');
+        if (window.scrollY > 80) {
+            nav.classList.add('h-16', 'bg-surface/90', 'backdrop-blur-2xl');
+            nav.classList.remove('h-20', 'bg-surface/40');
+        } else {
+            nav.classList.add('h-20', 'bg-surface/40');
+            nav.classList.remove('h-16', 'bg-surface/90', 'backdrop-blur-2xl');
+        }
+    });
+
+    // Stats are often in a section that might be scrolled past quickly, 
+    // ensure they animate when they specifically enter view
+    const statsObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const counters = entry.target.querySelectorAll('.stat-counter');
+                counters.forEach(counter => animateCounter(counter));
+            }
+        });
+    }, { threshold: 0.5 });
+
+    document.querySelectorAll('.stat-counter').forEach(counter => {
+        statsObserver.observe(counter.closest('div').parentElement.parentElement);
+    });
+</script>
+</body></html>
